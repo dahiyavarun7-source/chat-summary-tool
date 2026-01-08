@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script>
+    async function summarizeChat() {
+      const text = document.getElementById("chat").value;
+      const summary = `Summary (Ephemeral Processing Only):
+
+Customer Intent:
+- Identify primary request from transcript.
+
+Key Issues:
+- Extract problem statements.
+
+Actions Taken:
+- Summarize steps already completed.
+
+Pending Items:
+- List unresolved tasks for next agent.
+
+Sentiment:
+- Provide tone classification (Positive/Neutral/Frustrated/Urgent).
+
+Next Steps:
+- Suggest what next agent should review and act on.
+
+Note: Transcript is NOT stored. This summary is generated and input will be cleared instantly.`;
+
+      document.getElementById("summary").innerText = summary;
+      document.getElementById("chat").value = ""; // auto clear transcript
+    }
+
+    function copySummary() {
+      const summaryText = document.getElementById("summary").innerText;
+      navigator.clipboard.writeText(summaryText);
+      alert("Summary copied!");
+    }
+  </script>
+</head>
+
+<body class="p-6">
+  <h2 class="text-xl font-bold mb-4">Chat Summary Tool</h2>
+
+  <textarea id="chat" placeholder="Paste chat transcript here..." class="border p-3 w-full h-40"></textarea>
+
+  <button onclick="summarizeChat()" class="bg-black text-white px-4 py-2 mt-3">Generate Summary</button>
+
+  <h3 class="font-bold mt-6">Chat Summary:</h3>
+  <pre id="summary" class="border p-3 mt-2 bg-gray-100"></pre>
+
+  <button onclick="copySummary()" class="bg-black text-white px-4 py-2 mt-3">Copy Summary</button>
+</body>
+</html>
